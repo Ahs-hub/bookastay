@@ -1,0 +1,115 @@
+/* ===== GoMauris brand tokens ===== */
+:root{
+  --gm-primary: rgb(64,147,207);
+  --gm-secondary: rgb(73,125,133);
+  --gm-light: rgb(129,202,229);
+  --gm-dark: rgb(15,71,97);
+  --gm-accent: #274993;
+  --gm-navy: #0a1a4a;           /* topbar/footer navy from the live site */
+  --gm-ink: #14283a;
+  --gm-tint: #eef6fb;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(15,71,97,.12);
+}
+body{font-family:'Poppins',sans-serif;color:var(--gm-ink);background:#fff}
+a{text-decoration:none}
+:focus-visible{outline:3px solid var(--gm-light);outline-offset:2px}
+
+/* ===== Top bar / navbar / footer (match existing site) ===== */
+.gm-topbar{background:var(--gm-navy);color:#fff;font-size:.9rem}
+.gm-nav{background:var(--gm-accent);padding:.6rem 0}
+.gm-nav .navbar-brand{line-height:1.1}
+.gm-nav .navbar-brand small{font-size:.6rem;font-weight:400;letter-spacing:.15em}
+.gm-nav .nav-link{color:#fff;font-weight:600}
+.gm-nav .nav-link:hover,.gm-nav .nav-link.active{color:var(--gm-light)}
+.gm-footer{background:var(--gm-navy);color:#d6e3f0}
+.gm-footer h4{font-size:1.1rem;color:var(--gm-light);display:inline-block;padding-bottom:.35rem;border-bottom:2px solid #f0a020;margin-bottom:1rem}
+.gm-footer a{color:#d6e3f0}.gm-footer a:hover{color:#fff}
+.gm-footer li{margin-bottom:.6rem}
+.soc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff!important}
+.info{display:flex;gap:.9rem;align-items:center;background:rgba(255,255,255,.06);border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem}
+.info i{background:#0a8fc0;color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;flex:none}
+.gm-copy{border-top:1px solid rgba(255,255,255,.08);font-size:.9rem}
+
+/* ===== Hero ===== */
+.stay-hero{
+  position:relative;padding:6rem 0 7rem;
+  background:linear-gradient(rgba(10,26,74,.55),rgba(15,71,97,.65)),
+             url('images/hero-rodrigues-lagoon.jpg') center/cover,
+             linear-gradient(135deg,var(--gm-dark),var(--gm-primary));
+}
+.hero-copy h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero-copy .lead{max-width:34rem;margin:.75rem auto 0}
+
+/* Search panel */
+.search-panel{background:#fff;border-radius:22px;padding:1.4rem;margin-top:2.5rem;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.search-panel label{font-size:.8rem;font-weight:600;color:var(--gm-dark);margin-bottom:.3rem}
+.field{position:relative}
+.field i{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--gm-primary);font-size:1.15rem;pointer-events:none}
+.field .form-control,.field .form-select{border-radius:12px;border:1px solid #cfe0ec;padding:.7rem .8rem .7rem 2.5rem;font-size:.95rem}
+.field:not(:has(i)) .form-select{padding-left:.9rem}
+.field .form-control:focus,.field .form-select:focus{border-color:var(--gm-primary);box-shadow:0 0 0 .2rem rgba(64,147,207,.2)}
+
+/* Buttons */
+.btn-gm{background:var(--gm-primary);color:#fff;font-weight:600;border-radius:12px;padding:.75rem 1.2rem;border:0;transition:background .2s,transform .2s}
+.btn-gm:hover{background:var(--gm-accent);color:#fff;transform:translateY(-2px)}
+.btn-outline-gm{border:2px solid var(--gm-primary);color:var(--gm-primary);font-weight:600;border-radius:12px;padding:.5rem 1rem;transition:all .2s}
+.btn-outline-gm:hover{background:var(--gm-primary);color:#fff}
+
+/* ===== Sections ===== */
+.section{padding:5rem 0}
+.section-tint{background:var(--gm-tint)}
+.section-head{text-align:center;margin-bottom:2.5rem}
+.section-head h2{font-weight:700;color:var(--gm-dark);font-size:clamp(1.7rem,3.5vw,2.4rem);display:inline-block;padding-bottom:.6rem;border-bottom:3px solid var(--gm-accent)}
+.section-head p{margin:1rem auto 0;color:#53697a;max-width:36rem}
+
+/* Filter chips */
+.filters{display:flex;flex-direction:column;gap:.8rem;align-items:center;margin-bottom:2.2rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.chip{border:1px solid #cfe0ec;background:#fff;color:var(--gm-dark);border-radius:999px;padding:.45rem 1.1rem;font-size:.9rem;font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--gm-primary);color:var(--gm-primary)}
+.chip.active{background:var(--gm-accent);border-color:var(--gm-accent);color:#fff}
+[data-group="type"] .chip.active{background:var(--gm-dark);border-color:var(--gm-dark)}
+
+/* Stay cards */
+.stay-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);height:100%;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.stay-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(15,71,97,.2)}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--gm-light),var(--gm-secondary))}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.stay-card:hover .thumb img{transform:scale(1.06)}
+.type-tag{position:absolute;left:.8rem;top:.8rem;background:rgba(15,71,97,.88);color:#fff;font-size:.75rem;padding:.25rem .7rem;border-radius:999px}
+.fav{position:absolute;right:.8rem;top:.8rem;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--gm-dark);display:grid;place-items:center;font-size:1.25rem;transition:transform .2s}
+.fav:hover{transform:scale(1.12)}
+.fav.on{color:#e0405a}
+.stay-body{padding:1.2rem;display:flex;flex-direction:column;flex:1}
+.stay-body h3{font-size:1.1rem;font-weight:600;margin:0}
+.loc{color:var(--gm-secondary);font-size:.88rem;margin:.2rem 0 .6rem}
+.rating{font-size:.85rem;margin-bottom:.5rem}.rating i{color:#f5a623}
+.stay-body p{font-size:.88rem;color:#53697a;flex:1}
+.stay-foot{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-top:1px solid #e3eef5;padding-top:.9rem;margin-top:.4rem}
+.price{font-weight:700;color:var(--gm-dark);font-size:1.15rem}.price small{font-weight:400;color:#6b7f8f;font-size:.75rem}
+
+/* Destinations */
+.dest-card{position:relative;display:block;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;color:#fff;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--gm-primary),var(--gm-dark))}
+.dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dest-card:hover img{transform:scale(1.07)}
+.dest-card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,26,74,.85))}
+.dest-info{position:absolute;left:0;right:0;bottom:0;padding:1.2rem;z-index:1}
+.dest-info h3{font-size:1.3rem;font-weight:600;margin:0}
+.dest-info p{font-size:.88rem;margin:.2rem 0 0;opacity:.92}
+
+/* Why cards */
+.why-card{background:#fff;border:1px solid #dcebf4;border-radius:var(--radius);padding:1.8rem 1.4rem;height:100%;transition:border-color .3s,box-shadow .3s}
+.why-card:hover{border-color:var(--gm-primary);box-shadow:var(--shadow)}
+.why-card i{font-size:2rem;color:#fff;background:var(--gm-primary);width:60px;height:60px;border-radius:16px;display:grid;place-items:center;margin-bottom:1rem}
+.why-card h3{font-size:1.05rem;font-weight:600;color:var(--gm-dark)}
+.why-card p{font-size:.9rem;color:#53697a;margin:0}
+
+/* CTA */
+.cta{padding:6rem 0;background:linear-gradient(rgba(15,71,97,.82),rgba(39,73,147,.85)),url('images/cta-mauritius-coast.jpg') center/cover,var(--gm-dark)}
+.cta h2{font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem)}
+.cta p{max-width:34rem;margin:.8rem auto 1.8rem}
+.cta-btn{color:var(--gm-accent);font-weight:600;border-radius:12px;padding:.8rem 2rem}
+
+@media (max-width:575.98px){.section{padding:3.5rem 0}.stay-hero{padding:4rem 0 5rem}.search-panel{padding:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

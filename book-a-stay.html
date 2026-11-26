@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Stay | GoMauris Travel &amp; Tours</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="book-a-stay.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOP BAR + NAVBAR: replace with your existing GoMauris partials (styled here to match) -->
+<div class="gm-topbar d-none d-md-block"><div class="container d-flex justify-content-between py-2">
+  <div class="d-flex gap-4"><span><i class='bx bx-map'></i> Tour Operator in Mauritius</span><span><i class='bx bx-phone'></i> +230 55040167</span><span><i class='bx bx-time'></i> 24/7</span></div>
+  <span><i class='bx bx-heart'></i> Wishlist</span></div></div>
+<nav class="gm-nav navbar navbar-expand-lg sticky-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">GoMauris <small class="d-block">Travel &amp; Tours</small></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#"><i class='bx bxs-home'></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Our Fleet</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Taxi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Tours</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Stays</a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><i class='bx bx-globe'></i> EN/EUR(€)</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- A. HERO -->
+<header class="stay-hero">
+  <div class="container position-relative">
+    <div class="hero-copy text-center text-white">
+      <h1>Find Your Perfect Stay</h1>
+      <p class="lead">Discover exceptional places to stay across Mauritius.</p>
+    </div>
+    <!-- Search panel (visual only, no submission) -->
+    <form class="search-panel" onsubmit="return false" aria-label="Search stays">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-3"><label for="dest">Destination</label>
+          <div class="field"><i class='bx bx-map-pin'></i>
+            <select id="dest" class="form-select"><option>Mauritius</option><option>Grand Baie</option><option>Flic-en-Flac</option><option>Port Mathurin</option></select></div></div>
+        <div class="col-6 col-lg-2"><label for="cin">Check-in</label><div class="field"><i class='bx bx-calendar'></i><input id="cin" type="date" class="form-control"></div></div>
+        <div class="col-6 col-lg-2"><label for="cout">Check-out</label><div class="field"><i class='bx bx-calendar-check'></i><input id="cout" type="date" class="form-control"></div></div>
+        <div class="col-6 col-lg-1"><label for="ad">Adults</label><div class="field"><select id="ad" class="form-select"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div></div>
+        <div class="col-6 col-lg-2"><label for="ch">Children</label><div class="field"><select id="ch" class="form-select"><option selected>0</option><option>1</option><option>2</option><option>3+</option></select></div></div>
+        <div class="col-12 col-lg-2"><button class="btn btn-gm w-100" type="submit"><i class='bx bx-search'></i> Search</button></div>
+      </div>
+    </form>
+  </div>
+</header>
+
+<!-- B. DISCOVERY -->
+<section class="section" id="stays">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Explore Places to Stay</h2>
+      <p>Find the perfect accommodation for your next island escape.</p>
+    </div>
+    <div class="filters reveal">
+      <div class="chips" data-group="dest" role="group" aria-label="Destination">
+        <button class="chip active" data-value="all">All</button><button class="chip" data-value="Mauritius">Mauritius</button>
+      </div>
+      <div class="chips" data-group="type" role="group" aria-label="Accommodation type">
+        <button class="chip active" data-value="all">Any type</button><button class="chip" data-value="Hotel">Hotels</button><button class="chip" data-value="Guesthouse">Guesthouses</button><button class="chip" data-value="Villa">Villas</button><button class="chip" data-value="Apartment">Apartments</button><button class="chip" data-value="Resort">Resorts</button>
+      </div>
+    </div>
+    <div class="row g-4" id="stayGrid"></div>
+    <p class="text-center text-muted mt-4 d-none" id="empty">No stays match these filters. Try another destination or type.</p>
+  </div>
+</section>
+
+<!-- C. FEATURED DESTINATIONS -->
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head reveal"><h2>Featured Destinations</h2><p>Popular places across both islands, from lively beaches to quiet lagoons.</p></div>
+    <div class="row g-4" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- D. WHY GOMAURIS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><h2>Why Book With GoMauris?</h2><p>Local knowledge, honest advice and a stay that fits your trip.</p></div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-3"><article class="why-card"><i class='bx bx-check-shield'></i><h3>Carefully Selected Stays</h3><p>Every property is chosen for comfort, cleanliness and location.</p></article></div>
+      <div class="col-12 col-sm-6 col-lg-3"><article class="why-card"><i class='bx bx-heart-circle'></i><h3>Discover Local Hospitality</h3><p>Stay with hosts who know the island and love sharing it.</p></article></div>
+      <div class="col-12 col-sm-6 col-lg-3"><article class="why-card"><i class='bx bx-map-alt'></i><h3>Explore Mauritius</h3><p>One place to compare stays on both islands.</p></article></div>
+      <div class="col-12 col-sm-6 col-lg-3"><article class="why-card"><i class='bx bx-bookmark-alt'></i><h3>A Simple Booking Experience</h3><p>Clear details and quick steps, with our team on hand 24/7.</p></article></div>
+    </div>
+  </div>
+</section>
+
+<!-- E. CTA -->
+<section class="cta">
+  <div class="container text-center text-white reveal">
+    <h2>Your Island Escape Starts Here</h2>
+    <p>Discover beautiful places, unforgettable experiences, and welcoming hospitality.</p>
+    <a href="#stays" class="btn btn-light btn-lg cta-btn">Explore Stays</a>
+  </div>
+</section>
+</main>
+
+<!-- F. FOOTER: mirrors the existing GoMauris footer; swap in your partial -->
+<footer class="gm-footer">
+  <div class="container py-5"><div class="row g-4">
+    <div class="col-lg-4"><div class="fs-3 fw-bold text-white">GoMauris <small class="d-block fs-6 fw-normal">Travel &amp; Tours</small></div>
+      <div class="d-flex gap-2 mt-3"><a href="#" class="soc" aria-label="Facebook"><i class='bx bxl-facebook'></i></a><a href="#" class="soc" aria-label="Instagram"><i class='bx bxl-instagram'></i></a><a href="#" class="soc" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a></div></div>
+    <div class="col-6 col-lg-2"><h4>Quick Links</h4><ul class="list-unstyled"><li><a href="#">Home</a></li><li><a href="#">Services</a></li><li><a href="#">Our Fleet</a></li><li><a href="#">Taxi</a></li><li><a href="#">Tours</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div class="col-6 col-lg-2"><h4>Service</h4><ul class="list-unstyled"><li><a href="#">Car Rental</a></li><li><a href="#">Taxi Transfer</a></li><li><a href="#">Custom Packages</a></li><li><a href="#">Support 24/7</a></li></ul></div>
+    <div class="col-lg-4"><h4>Contact Info</h4>
+      <div class="info"><i class='bx bx-phone'></i><div><b>Phone</b><br>+230 55040167</div></div>
+      <div class="info"><i class='bx bx-envelope'></i><div><b>Email</b><br>gomauristours@gmail.com</div></div>
+      <div class="info"><i class='bx bx-map'></i><div><b>Location</b><br>Mauritius Island</div></div></div>
+  </div></div>
+  <div class="gm-copy"><div class="container d-flex flex-wrap justify-content-between gap-2 py-3"><span>© 2026 GoMauris Travel &amp; Tours Mauritius. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp; <a href="#">Refund</a></span></div></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="book-a-stay.js"></script>
+</body>
+</html>
